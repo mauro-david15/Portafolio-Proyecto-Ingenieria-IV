@@ -61,6 +61,8 @@ nav:
       - "Semana 5 · PDS y arquitectura": semanas/semana5.md
       - "Semana 6 · Concepto de diseño": semanas/semana6.md
       - "Semana 7 · Viabilidad técnica y económica": semanas/semana7.md
+      - "Semana 8 · Revisión DFM y prototipo": semanas/semana8.md
+      - "Semana 9 · Integración, go-to-market y pitch": semanas/semana9.md
   - Proyecto final: proyecto-final.md
   - Recursos:
       - Encabezados: comandos.md

@@ -2,139 +2,137 @@
 
 ## Objetivo de la semana
 
-Definir cómo será físicamente Nervik antes de comenzar el CAD y la fabricación: generar al menos 3 conceptos, elegir uno con una matriz de Pugh y hacer el primer boceto técnico y el wireframe de la app.
+Generar al menos **tres conceptos completos** (artefacto, app y página de venta), elegir uno con una **matriz de Pugh** y comprometerlo en un **boceto técnico** con cotas, materiales y wireframes. La PDS fija lo que no se discute: dimensiones, IP54, montaje sin perforar, tres LED y dos botones.
 
-**Restricción:** debe poder fabricarse con los medios de la universidad (impresión 3D FDM, PCB con JLCPCB y ensamble en laboratorio).
+**Restricción:** debe poder fabricarse con medios universitarios (impresora 3D, CNC básica y componentes disponibles en México).
 
 ---
 
 ## 1. Tabla morfológica
 
-| Parámetro | Variante 1 | Variante 2 | Variante 3 |
+Prompt a Claude en rol de diseñador industrial; el equipo agregó dos variantes propias antes de cerrarla.
+
+| Parámetro | Variante A | Variante B | Variante C |
 |---|---|---|---|
-| **Forma de la carcasa** | Cuña biselada · *FDM sin soportes con chaflanes a 45°* | Cápsula redondeada anti-agarre · *requiere soportes o SLA* | Caja rectangular plana · *la más fácil de imprimir* |
-| **Montaje** | Cinchos a la estructura bajo el tablero · *sin herramientas* | Soporte con clip a riel · *pieza extra impresa* | Cinta doble cara VHB · *barato pero se despega con calor* |
-| **Indicador de estado** | 3 LEDs con guía de luz · *requiere ventana translúcida* | 1 LED RGB · *menos piezas, más ambiguo* | Sin indicador visible (solo app) · *más discreto, difícil de instalar* |
-| **Material** | PETG negro mate · *resiste el calor de cabina* | ABS · *mejor acabado, se deforma al imprimir* | PLA · *barato, se ablanda arriba de 55 °C* |
-| **Interfaz física** | 2 botones (reinicio y autoprueba) | 1 botón multifunción | Imán + interruptor reed · *sin agujeros en la carcasa* |
-| **Conexión al vehículo** | Cable con conector Deutsch de 9 pines | Conector OBD-II integrado en la carcasa | Cable con adaptador universal |
-| **Alimentación de respaldo** | Batería LiFePO₄ · *≥ 72 h* | Supercapacitor · *solo minutos* | Batería Li-ion · *más densa, más riesgo térmico* |
+| **Forma de carcasa** | Caja rectangular compacta (FDM) ■ | Perfil en cuña biselado (FDM/SLA) ● | Cápsula redondeada anti-agarre (FDM/SLA o silicón) ▲ |
+| **Montaje** | Cinta adhesiva automotriz ■ | Soporte desmontable con cinchos ● | Base atornillada a puntos existentes ▲ |
+| **Indicador de estado** | LED RGB único ■ | Tres LED: energía, enlace, alerta ● | Pantalla OLED pequeña ▲ |
+| **Material y acabado** | PLA/PETG mate ■ | PETG liso, carcasa cerrada ● | ABS/ASA mate (cámara cerrada) ▲ |
+| **Interfaz física** | Un botón multifunción ■ | Dos botones: reinicio y prueba ● | Sin controles; botón de servicio protegido ▲ |
+| **Energía** | Solo alimentación vehicular ■ | 12/24 V con DC-DC | Vehicular + batería LiFePO₄ ●▲ |
+| **Protección y ubicación** | Oculto bajo el tablero ■ | Compartimento protegido con soporte ● | Sellos IP54 cerca de la interfaz ▲ |
+
+Leyenda: ● **C1 Cuña Guardián** (elegido) · ■ **C2 Caja Discreta** (datum) · ▲ **C3 Cápsula Lisa**.
 
 ## 2. Analogías tecnológicas
 
-| Parámetro | Producto | Sector | Lógica que trasplantamos |
-|---|---|---|---|
-| Registro inalterable | Caja negra de avión (FDR) | Aviación | Grabar todo localmente y recuperar después del evento |
-| Forma y montaje | Protector de cableado bajo el tablero | Automotriz | Formas bajas y biseladas que no se enganchan con las piernas |
-| Indicador | Detector de humo | Hogar | Un LED que parpadea poco indica "todo bien" sin abrir ninguna app |
+| Parámetro | Analogía (sector) | Lógica que trasplantamos |
+|---|---|---|
+| Indicador | Panel de advertencias de avión (aeronáutica) | Una luz, un significado: tres LED separados en vez de un RGB |
+| Indicador | Detector de humo (hogar) | Destello tenue de "vivo" + botón de autoprueba |
+| Protección | Cámara domo antivandalismo (seguridad urbana) | Superficie lisa sin aristas de agarre |
+| Protección | Caja negra de vuelo (aeronáutica) | Lo importante es que el registro sobreviva, no esconder el aparato |
+
+**Variante nueva para la tabla:** cuña con aristas redondeadas en la cara expuesta (FDM con chaflanes a 45°).
 
 ---
 
-## 3. Los 3 conceptos
+## 3. Los tres conceptos
 
-=== "Concepto 1 · Escudo"
+| | C1 · Cuña Guardián | C2 · Caja Discreta (datum) | C3 · Cápsula Lisa |
+|---|---|---|---|
+| Forma | Cuña biselada a 30° | Caja rectangular | Cápsula redondeada |
+| Montaje | Soporte con 2 cinchos | Cinta adhesiva | Base atornillada |
+| Indicador | 3 LED | LED RGB | OLED |
+| Material | PETG liso | PLA/PETG mate | ABS/ASA |
+| Energía | Vehicular + LiFePO₄ | Solo vehicular | Vehicular + LiFePO₄ |
+| Analogía | Caja negra + panel de avión | Etiqueta rastreadora adhesiva | Domo antivandalismo |
+| Manufactura | Se imprime sin soportes apoyada en el plano de 30° | La más simple | El ABS se deforma; necesita soportes |
+| Headline de landing | "Cuando el jammer apaga todo, Nervik sigue contando lo que pasó" | "Rastreo anti-jammer que se instala en 5 minutos" | "Imposible de arrancar, imposible de ignorar" |
 
-    **Combinación:** cuña biselada · cinchos · 3 LEDs · PETG · 2 botones · cable Deutsch · LiFePO₄.
+**Instalación del C1 en lenguaje de usuario:**
 
-    - **Instalación (4 pasos):** 1) conectar el cable Deutsch al puerto de diagnóstico, 2) fijar con dos cinchos bajo el tablero, 3) presionar autoprueba, 4) confirmar LED verde y dar de alta en la app.
-    - **Uso cotidiano:** el chofer no interactúa; el centro de monitoreo solo ve alertas cuando hay sospecha.
-    - **Analogía:** caja negra de avión.
-    - **Manufactura:** FDM sin soportes; la cara inclinada protege la zona del conector.
-
-=== "Concepto 2 · Cápsula"
-
-    **Combinación:** cápsula redondeada · clip a riel · 1 LED RGB · ABS · 1 botón · OBD-II integrado · supercapacitor.
-
-    - **Instalación (3 pasos):** 1) insertar en el puerto, 2) presionar el botón, 3) confirmar el color del LED.
-    - **Uso cotidiano:** igual que el Escudo, pero el estado se lee por color.
-    - **Analogía:** detector de humo.
-    - **Manufactura:** requiere soportes o SLA; el ABS se deforma al imprimir.
-
-=== "Concepto 3 · Bloque (datum)"
-
-    **Combinación:** caja rectangular · cinta VHB · sin indicador · PLA · imán + reed · adaptador universal · Li-ion.
-
-    - **Instalación (3 pasos):** 1) pegar con cinta, 2) conectar el adaptador, 3) activar con el imán y confirmar en la app.
-    - **Uso cotidiano:** totalmente invisible; todo pasa en la app.
-    - **Analogía:** etiqueta de rastreo de paquetes.
-    - **Manufactura:** la más simple de imprimir, pero el PLA no soporta el calor de cabina.
-
-### Pantalla de la app por concepto
-
-| | Estado normal | Alerta | Acción principal | Omisión deliberada |
-|---|---|---|---|---|
-| Todos | Mapa con unidades en verde | Unidad en rojo con nivel N2/N3 | Abrir expediente del evento | No mostrar telemetría de eficiencia (no es nuestro producto) |
+1. Escanear el QR de la caja.
+2. Conectar el cable al conector verde de 9 pines.
+3. Colocar la cuña inclinada hacia abajo y apretar los cinchos.
+4. Esperar la prueba de 30 s.
+5. Confirmar los tres LED fijos.
 
 ---
 
 ## 4. Matriz de Pugh
 
-Datum: **Concepto 3 · Bloque**. Deseabilidad = 50 % del peso total.
+9 criterios, **45 % del peso en deseabilidad**. Datum: **C2 · Caja Discreta**.
 
-| Tipo | Criterio | Peso | C1 · Escudo | C2 · Cápsula | C3 · Bloque |
-|---|---|:-:|:-:|:-:|:-:|
-| Deseabilidad | Facilidad de instalación sin instrucciones | 15 | **+** LEDs y cinchos guían el paso a paso | **+** se inserta y listo | S |
-| Deseabilidad | Legibilidad del estado sin abrir la app | 12 | **+** 3 LEDs con significado fijo | **+** un LED RGB | S |
-| Deseabilidad | Confianza que inspira el material y acabado | 10 | **+** PETG mate, robusto | **+** ABS liso | S |
-| Deseabilidad | Tamaño y discreción en cabina | 8 | S | **+** más pequeño | S |
-| Deseabilidad | Resistencia a manipulación | 5 | **+** cinchos y cable difícil de arrancar | **–** se saca del puerto de un jalón | S |
-| Factibilidad | Costo de manufactura a 10 unidades | 15 | S | **–** SLA o soportes | S |
-| Factibilidad | Complejidad del ensamble | 10 | **–** más piezas (LEDs, botones) | S | S |
-| Factibilidad | Compatibilidad con el proceso (FDM + JLCPCB) | 10 | **+** sin soportes | **–** necesita SLA | S |
-| Factibilidad | Resistencia al calor de cabina | 10 | **+** PETG | **+** ABS | S |
-| Factibilidad | Compatibilidad con J1939 (Deutsch 9 pines) | 5 | **+** cable Deutsch | **–** OBD-II no entra en tractocamiones | S |
-| | **Puntuación ponderada** | **100** | **+67 / –10 = +57** | **+55 / –35 = +20** | 0 |
+| Criterio (peso) | Tipo | C1 Cuña Guardián | C2 Caja Discreta | C3 Cápsula Lisa |
+|---|---|:-:|:-:|:-:|
+| Instalación sin herramientas (15 %) | Deseabilidad | S | datum | − |
+| Estado legible sin app (12 %) | Deseabilidad | + | datum | + |
+| Resistencia a manipulación (13 %) | Deseabilidad | + | datum | + |
+| Confianza del acabado (5 %) | Deseabilidad | S | datum | + |
+| Costo por unidad a 10 u (15 %) | Factibilidad | − | datum | − |
+| Complejidad de ensamble (10 %) | Factibilidad | − | datum | − |
+| Compatible con FDM y JLCPCB (10 %) | Factibilidad | S | datum | − |
+| IP54 y 60 °C en cabina (10 %) | Factibilidad | + | datum | + |
+| Tiempo de prototipo (10 %) | Factibilidad | S | datum | − |
+| **Puntuación ponderada** | | **+10** | **0** | **−20** |
 
-!!! success "Concepto ganador: Escudo (cuña biselada)"
-    - **Por qué:** es el único que funciona con el conector J1939 de los tractocamiones, se imprime sin soportes y deja leer el estado sin la app.
-    - **Riesgo principal:** más piezas que ensamblar (LEDs, botones, guías de luz).
-    - **Iteración recomendada:** aplicar las mejoras DFM del [proyecto final](../proyecto-final.md#revision-dfm) (snap-fits, PCB atrapada por la tapa) para bajar de 16 a 6 piezas.
+!!! success "Ganador: C1 · Cuña Guardián (+10)"
+    Gana en legibilidad, resistencia a manipulación y desempeño a 60 °C, sin perder la instalación sin herramientas ni la compatibilidad con FDM, donde la cápsula cae.
 
----
-
-## 5. Boceto técnico del Escudo
-
-| Vista | Descripción |
-|---|---|
-| **Frontal** | 90 mm de largo × 25 mm de alto; cara superior inclinada 30° hacia el conector; 3 LEDs alineados en la parte alta |
-| **Lateral** | Perfil en cuña: 25 mm del lado trasero, 12 mm del lado del cable |
-| **Sección transversal** | Base con rieles para la PCB (80 × 50 mm); batería LiFePO₄ debajo de la PCB; tapa que atrapa la PCB; salida del cable con alivio de tensión |
-
-| Parte | Material |
-|---|---|
-| Base y tapa | PETG negro mate (FDM) |
-| Guías de luz | PETG translúcido a presión |
-| Botones | TPU impreso sobre microswitch |
-| Fijación | 2 ganchos snap-fit + 2 tornillos autorroscantes |
-
-**Componentes principales:** conector del cable al frente-abajo, MCU y memoria al centro, módulo GNSS con antena hacia la cara superior (para ver el cielo a través del parabrisas), batería atrás.
-
-!!! warning "Pendiente"
-    Subir la foto del boceto en papel o el dibujo digital con cotas.
+    - **Riesgo principal:** el costo por unidad (15 % del peso). Se ataca en la [revisión DFM de la semana 8](semana8.md).
+    - **Iteración:** tomar de la cápsula las aristas redondeadas y la junta de silicón IP54.
 
 ---
 
-## 6. Wireframe de la app
+## 5. Boceto técnico de la Cuña Guardián
+
+![Boceto técnico de la Cuña Guardián con vista frontal, lateral, superior sin tapa y sección transversal](https://andrik-09.github.io/ProyectoIngIV/recursos/imgs/semana6/boceto-tecnico.png)
+
+| Aspecto | Especificación |
+|---|---|
+| Dimensiones | 90 × 60 × 25 mm; plano inclinado a 30° de 25 a 15 mm de alto |
+| Materiales | PETG negro con pared de 2 mm; guías de luz de PETG translúcido; junta de silicón IP54; cinchos de nailon |
+| Componentes | PCB de 4 capas de 80 × 32 mm sobre rieles; celda 18650 en cuna inferior; antenas lejos de la celda; prensaestopa lateral para el cable J1939 |
+| Ensamble | Tapa con 2 ganchos + 2 tornillos autorroscantes; se abre para cambiar la batería |
+
+---
+
+## 6. Wireframes de la app
+
+La pantalla responde **una sola pregunta: ¿están atacando alguna unidad ahora?**
 
 ```text
-┌───────── Pantalla principal ─────────┐   ┌──────────── Alerta ────────────┐
-│ Nervik · Flota Transportes Puebla    │   │ ⚠ Unidad 07 · Nivel N3         │
-│ ┌──────────────────────────────────┐ │   │ Evento confirmado · 03:12      │
-│ │          [ mapa ]                │ │   │ Pérdida de GNSS y celular      │
-│ │   ● 12  ● 05  ● 07  ● 19         │ │   │ Última posición: km 142        │
-│ └──────────────────────────────────┘ │   │ México–Puebla                  │
-│ 24 unidades · 24 protegidas  ●       │   │                                │
-│ Sin alertas en las últimas 24 h      │   │ [ Ver expediente firmado ]     │
-│ [ Unidades ]  [ Eventos ]  [ Ajustes]│   │ [ Llamar al operador ]         │
-└──────────────────────────────────────┘   └────────────────────────────────┘
-
-┌─ Instalación 1/3 ─┐  ┌─ Instalación 2/3 ─┐  ┌─ Instalación 3/3 ─┐
-│ Escanea el QR del │  │ Conecta el cable  │  │ Presiona prueba.  │
-│ dispositivo       │  │ y fija con cinchos│  │ ¿LED verde fijo?  │
-│   [ ▢ cámara ]    │  │   [ Siguiente ]   │  │ [ Sí, terminar ]  │
-└───────────────────┘  └───────────────────┘  └───────────────────┘
+┌──────── Estado normal ─────────┐   ┌──────── Estado de alerta ───────────┐
+│ Flota · 24 unidades            │   │ Flota · 1 alerta                    │
+│ Todo en orden: 24 de 24        │   │ ⚠ TR-0417 · Nivel 3                 │
+│ protegidas                     │   │ Sin señal desde 22:45               │
+│ [ mapa con unidades en ruta ]  │   │ Última posición 22:44, km 162       │
+│ TR-0417 México–Puebla  ● prot. │   │ México–Puebla                       │
+│ TR-0388 Puebla–Veracruz● prot. │   │ GNSS: 0 satélites · LTE: perdido    │
+│ TR-0402 En patio   ○ sin viaje │   │ En movimiento sin posición          │
+│            [ Ver unidad ]      │   │ Bitácora firmada: íntegra           │
+└────────────────────────────────┘   │       [ Activar protocolo ]         │
+                                     └─────────────────────────────────────┘
+┌─ Instalación 1/3 ─┐  ┌─ Instalación 2/3 ──┐  ┌─ Instalación 3/3 ─────┐
+│ Escanea el QR     │  │ Conecta el cable al│  │ Prueba de 30 s:       │
+│ Elige la unidad:  │  │ puerto de 9 pines  │  │ ✓ energía  ✓ J1939    │
+│ TR-0417           │  │ y fija con 2       │  │ ✓ GNSS  … red celular │
+│   [ Siguiente ]   │  │ cinchos            │  │     [ Terminar ]      │
+└───────────────────┘  │ [ Ya está conectado]│  └───────────────────────┘
+                       └────────────────────┘
 ```
+
+**Omisión deliberada:** no hay gráficas de RPM o combustible, datos crudos del bus ni botón de paro de motor.
+
+---
+
+## 7. Defensa del concepto (3 minutos)
+
+1. **Qué es:** una cuña de 9 × 6 cm que se conecta al puerto de 9 pines y se fija con dos cinchos; tres luces fijas indican que está protegida.
+2. **Por qué esta y no las otras:** le gana a la caja adhesiva en legibilidad, resistencia a tirones y temperatura; le gana a la cápsula, que necesita desarmador y ABS.
+3. **Riesgo y mitigación:** el costo por unidad; se reduce quitando insertos y probando con un fixture de pogo pins.
 
 ## Conclusión
 
-El Escudo ganó porque resuelve lo que más importa en campo: se instala sin herramientas, se lee sin abrir la app y se conecta al puerto real de un tractocamión. El siguiente paso es el CAD, aplicando las mejoras DFM para reducir piezas y tiempo de ensamble.
+Generar tres conceptos evitó decidir por gusto: la cápsula era la más atractiva, pero la matriz mostró que no se puede fabricar bien con nuestros medios. La cuña ganó porque **su forma tiene una función**: desvía golpes y protege la conexión. Y omitir en la app todo lo que no responde "¿están atacando una unidad?" es tan importante como el hardware.

@@ -79,9 +79,25 @@ Portafolio de **Proyecto de Ingeniería IV**: aquí documento semana a semana el
 
     ---
 
-    Benchmarking de modelos de ingresos, BOM y costos del MVP.
+    Benchmarking de ingresos, BOM cotizado, costo de la IA y flujo de caja a 36 meses.
 
     [:material-arrow-right: Semana 7](semanas/semana7.md)
+
+-   **08 · Revisión DFM y prototipo**
+
+    ---
+
+    Tres escenarios de BOM, simplificación del ensamble y página de aterrizaje para validar.
+
+    [:material-arrow-right: Semana 8](semanas/semana8.md)
+
+-   **09 · Integración, go-to-market y pitch**
+
+    ---
+
+    Economía unitaria, pitch de 3 minutos, demo de 7 minutos y checklist regulatorio.
+
+    [:material-arrow-right: Semana 9](semanas/semana9.md)
 
 </div>
 

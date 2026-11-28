@@ -2,220 +2,169 @@
 
 ## Objetivo de la semana
 
-Responder si **Nervik** puede capturar valor y si la aritmética del negocio cierra: cómo cobran empresas con una oferta similar, cuánto cuesta construir el MVP de 10 unidades y dónde están los costos más fuertes.
+Responder si **el negocio cierra**. La pertinencia la vimos en las semanas 2 a 4 y la factibilidad en la 5 y la 6; ahora toca la **viabilidad**: cuánto cuesta fabricar Nervik, cuánto cuesta la IA, a qué precio venderlo, cuántas unidades necesitamos para el punto de equilibrio y si el VPN es positivo. Todo se construyó en una hoja de cálculo con fórmulas visibles.
 
-| Pregunta de cierre | Estado |
+| Pregunta de cierre | Respuesta |
 |---|---|
-| ¿Cuál es el costo unitario real a 10 unidades? | ✅ BOM ajustado de $1,531 MXN; con mejoras DFM, ≈ $867 MXN ([ver revisión DFM](../proyecto-final.md#revision-dfm)) |
-| ¿Qué modelo de ingresos elegimos? | ✅ Hardware + suscripción, con la aseguradora como posible co-comprador |
-| ¿Cuánto cuesta mensualmente la IA por usuario activo? | ✅ ≈ $5.30 MXN por unidad al mes ([ver cálculo](#6-costo-mensual-de-la-ia)) |
-| ¿El VPN a 12 meses es positivo? | ❌ No: −$509,903 MXN. Se vuelve positivo a los 24 meses ([ver modelo](#5-modelo-financiero)) |
+| ¿Costo unitario real a 10 unidades? | **$2,662 MXN** ($2,095 a 100 unidades) |
+| ¿Modelo de ingresos y desafío de diseño? | **Hardware + suscripción**; el expediente firmado solo existe dentro de la suscripción, para que su valor sea visible |
+| ¿Costo mensual de la IA por usuario? | **$0.29 MXN** por unidad al mes |
+| ¿VPN a 12 meses positivo? | ❌ **No: −$458,058** (15 %). A 36 meses: **+$962,058** |
 
 ---
 
-## 1. Benchmarking de modelos de ingresos
+## Bloque 1 · Pertinencia, factibilidad y viabilidad
 
-Investigamos tres empresas con una oferta similar a la de Nervik: dos plataformas de telemática y un servicio de custodia física.
+| Dimensión | Análisis |
+|---|---|
+| **Económica** | Bloques 2 a 5 |
+| **Operativa** | Con PCBA de JLCPCB y un fixture de prueba, el ensamble toma ~15 min por unidad: manejable para 100 unidades al año |
+| **Legal** | No emite interferencia ni actúa sobre el vehículo. Necesita módem homologado por el IFT, cumplir la ley de datos personales y, si el registro se usa como evidencia, criterios compatibles con la NOM-151 |
 
-| Empresa | Qué ofrece | Modelo de ingresos | Rango de precio |
+---
+
+## Bloque 2 · Modelo de ingresos
+
+### Benchmarking (Perplexity)
+
+| Empresa | Modelo de ingresos | Precio | Fricción / otros pagadores |
 |---|---|---|---|
-| **Motive** (antes KeepTruckin) | Telemática y video con IA para flotas: GPS, cámaras con análisis del conductor, detección de incidentes e inmovilización remota en algunos mercados | Hardware incluido en contrato + SaaS por vehículo/mes con add-ons. Contrato mínimo anual | Sin precio público en México; ≈ USD 35 por vehículo/mes en flotas pequeñas |
-| **Geotab** | Plataforma de telemática basada en el dispositivo GO: rastreo, diagnóstico del motor, comportamiento del conductor e integraciones | Hardware vendido o en comodato + SaaS por vehículo/mes (GO Core / GO Plan). Contratos típicos de 3 años | Hardware USD 80–120; software USD 20–60 por vehículo/mes. En México lo fijan los revendedores |
-| **Detecta Security** | Custodia armada de mercancía en tránsito con monitoreo satelital 24/7 | Cobro por servicio o por ruta según distancia, valor de la carga y riesgo | $8,000–$15,000 MXN por ruta metropolitana; $35,000–$45,000+ MXN interestatal de alto riesgo |
+| **Motive** | Suscripción por vehículo al mes, hardware incluido, contrato anual | ≈ US$35/mes | Precio oculto, contrato de 12 meses / aseguradoras, brokers |
+| **Geotab** | Hardware vendido o prestado + SaaS; contratos de 3 años | US$80–120 + US$30–40/mes | Configuración compleja / integradores |
+| **Detecta Security** (custodia) | Por servicio o ruta | $8,000–$45,000 por ruta | Costo por viaje / la aseguradora puede exigirla |
 
-??? note "Momentos de fricción y otros stakeholders"
+??? note "Momentos de fricción y otros stakeholders (detalle)"
 
-    **Motive**
+    **Motive:** precio no transparente; contrato anual mínimo; migrar de otro GPS implica recablear y capacitar; vende eficiencia general y no queda claro si protege *durante* el bloqueo.
 
-    - Precio no transparente: hay que hablar con ventas para cotizar.
-    - Contrato anual mínimo, sin prueba real en corredores de alto riesgo.
-    - Migrar de otro GPS implica recablear y capacitar al centro de monitoreo.
-    - Vende eficiencia y seguridad general; no queda claro si protege *durante* el bloqueo con jammer o solo documenta después.
-    - Otros stakeholders: aseguradoras, brokers de seguros y dueños de la carga (shippers).
+    **Geotab:** precio opaco; contrato de 3 años; configuración compleja (hardware, sensores IOX, reglas) para flotas sin personal técnico.
 
-    **Geotab**
+    **Detecta Security:** el costo por viaje se acumula; el precio se negocia caso por caso; coordinar custodios y horarios agrega fricción.
 
-    - Precio opaco y contrato de 3 años.
-    - Configuración compleja (hardware, sensores IOX, reglas de alerta) para flotas medianas sin personal técnico.
-    - Plataforma generalista: no resuelve la defensa autónoma sin conexión sin add-ons.
-    - Otros stakeholders: integradores de seguridad, aseguradoras y programas de cumplimiento.
+    **Otros stakeholders en los tres casos:** aseguradoras, brokers de seguros y dueños de la carga (shippers).
 
-    **Detecta Security**
+![Benchmarking complementario: Samsara, Geotab y rastreo GPS convencional](../recursos/imgs/semana7/benchmarking-ingresos.png)
 
-    - El costo por viaje se acumula en flotas con muchas cargas diarias.
-    - El precio se negocia caso por caso, lo que complica el presupuesto.
-    - Coordinar custodios, horarios y protocolos agrega fricción operativa.
-    - Otros stakeholders: aseguradoras, brokers de carga, shippers y autoridades.
+**Modelo predominante:** hardware + suscripción por vehículo al mes. Cobrar por camión es fácil de presupuestar, genera ingreso recurrente y crea barrera de salida. La custodia cobra por ruta porque su costo es humano.
 
-### Benchmarking complementario
+!!! tip "Stakeholder no cobrado: la aseguradora de carga"
+    Exige GPS, monitoreo y custodia, y absorbe pérdidas de más de **$7,000 millones al año**, pero nadie le cobra por evidencia. Podría pagar una cuota por póliza o por unidad equipada a cambio de menos siniestros y expedientes verificables.
 
-![Benchmarking de modelos de ingresos: Samsara, Geotab y rastreo GPS convencional](../recursos/imgs/semana7/benchmarking-ingresos.png)
+### Modelo elegido para Nervik
 
-### ¿Qué modelo predomina y por qué?
-
-Predomina **hardware + SaaS por vehículo al mes** con contrato anual o multianual (Motive y Geotab):
-
-- **Alineación con el activo:** el riesgo está en cada tractocamión, así que cobrar por vehículo es fácil de entender y presupuestar.
-- **Recurrencia:** el margen se construye sobre la suscripción, no sobre el hardware.
-- **Barrera de salida:** una vez instalado y configurado, cambiar de proveedor cuesta.
-- **Escalabilidad comercial:** "seguridad por camión al mes" se vende más fácil que "protección por viaje".
-
-La custodia cobra por servicio porque su costo principal es humano y operativo en cada traslado.
-
-### Oportunidad: el stakeholder que no está pagando
-
-!!! tip "Aseguradoras de carga como co-compradoras"
-    Las aseguradoras (GNP, AIG, SURA, HDI, entre otras) exigen o recomiendan GPS, monitoreo y custodia, y absorben pérdidas que superan **$7,000 millones de MXN al año**. Sin embargo, ninguno de los tres modelos analizados las hace pagar por una capa de defensa autónoma sin conexión.
-
-    Proponemos que la aseguradora pague una **cuota por póliza o por embarque** por cada unidad equipada con Nervik, a cambio de:
-
-    - Menor siniestralidad en corredores de alto riesgo.
-    - Expedientes de siniestro con evidencia registrada durante el bloqueo.
-    - La posibilidad de ligar primas o deducibles al uso del dispositivo.
+**$1,800 por unidad instalada + $300 al mes** (app, conectividad, expedientes y reporte para la aseguradora).
 
 ---
 
-## 2. BOM del MVP (10 unidades)
+## Bloque 3 · Costos
 
-**Supuesto:** MVP de 10 unidades funcionales, no un producto certificado. Precios en MXN.
+### BOM cotizado
 
-=== "BOM ajustado (sin GSM)"
+Cotizamos la arquitectura de la **PDS** (no el BOM preliminar de la semana 5) en fuentes reales el 30 de octubre de 2026, con tipo de cambio de **$18.65** (FIX de Banxico, 27 de octubre).
 
-    | Componente | Referencia | Precio (MXN) | Proveedor sugerido |
-    |---|---|---:|---|
-    | Microcontrolador | ESP32-S3-WROOM-1-N8R2 (Wi-Fi/BLE) | $199 | AG Electrónica |
-    | CAN Bus / OBD-II | MCP2515 + TJA1050 | $92 | Lionchip México |
-    | Detección RF / jammer | Módulo RF 315/433 MHz + antena (RSSI) | $85 | AliExpress / AG Electrónica |
-    | Respaldo LoRa | SX1276/SX1278 433/915 MHz | $180 | AliExpress / AG Electrónica |
-    | Memoria local | Flash SPI W25Q128JV 16 MB | $45 | Mouser / DigiKey |
-    | RTC | DS3231 + CR2032 | $60 | AG Electrónica / Steren |
-    | Regulación automotriz | Buck LM2596HV + LDO AMS1117 | $70 | AG Electrónica |
-    | Protección eléctrica | TVS SMBJ33A, PTC, Schottky, capacitores | $55 | AG Electrónica |
-    | Pasivos SMD | Resistencias, capacitores, cristal, JST | $90 | JLCPCB / Mouser |
-    | LEDs y buzzer | LED RGB, LED de estado, buzzer 85 dB | $35 | Steren |
-    | Conector OBD-II | 16 pines, grado automotriz | $120 | AliExpress |
-    | Antena LoRa | 433/915 MHz, U.FL/SMA | $70 | AliExpress |
-    | Respaldo de energía | CR2032 + supercapacitor 1 F | $45 | Steren |
-    | PCB 2 capas | JLCPCB, 80 × 60 mm | $95 | JLCPCB |
-    | Ensamble SMT | JLCPCB Economic PCBA | $180 | JLCPCB |
-    | Envío internacional | DHL/FedEx desde China | $250 | JLCPCB |
-    | **Subtotal por unidad** | | **$1,531** | |
+| Componente | Especificación | USD a 100 u | Fuente | Estado |
+|---|---|---:|---|:-:|
+| Microcontrolador | RP2040, Cortex-M0+ a 133 MHz, 264 kB | 0.76 | LCSC C2040 | ✅ |
+| Controlador CAN | MCP2515 | 1.05 | LCSC C12368 | ✅ |
+| Transceptor CAN aislado | ISO1042 | 1.60 | LCSC C2672259 | ✅ |
+| IMU | LSM6DSOX ±16 g | 1.66 | LCSC C481766 | ✅ |
+| Módem | Quectel BG95-M3 (LTE-M/NB + 2G) | 19.91 | Mouser vía Findchips | ✅ |
+| GNSS | Quectel LC76G | 5.48 | Avnet | ✅ |
+| Cable J1939 | Y Deutsch de 9 pines | 7.68 | Alibaba (MOQ 100) | ✅ |
+| SIM IoT | 1NCE, 10 años, 500 MB | 16.00 | Lista de precios 1NCE | ✅ |
+| Resto | Flash, energía, batería, LED, pasivos, antenas | ≈ 9.98 | LCSC / proveedores | 🟡 Estimado |
 
-=== "BOM inicial (con GSM)"
+### Costo unitario del hardware (100 unidades)
 
-    Igual al ajustado, más un módulo **SIM800L** para ráfaga SOS celular ($147) y su **antena GSM** ($60).
+| Concepto | MXN |
+|---|---:|
+| BOM puesto en México | $1,375 |
+| PCB + PCBA + envío | $73 |
+| Carcasa | $45 |
+| Ensamble y prueba | $30 |
+| Overhead (15 %) | $228 |
+| Contingencias (25 % del BOM) | $344 |
+| **Total por unidad** | **$2,095** |
 
-    **Subtotal por unidad: $1,810 MXN.**
+!!! warning "Alertas del BOM"
+    - Los **componentes ($754 a 100 piezas) exceden en $104** el requisito C-01 de la PDS ($650).
+    - El **módem es el 49 %** del costo de componentes.
+    - El BG95-M3 tarda **hasta 16 semanas** de fábrica, contra el límite de 8 semanas del requisito C-05.
 
-!!! warning "Por encima del objetivo"
-    El objetivo era **$800–$1,200 MXN por unidad**. Aun sin GSM, el BOM queda en $1,531. Para bajarlo hay que quitar LoRa, usar una PCB más pequeña o un MCU más barato. La [revisión DFM](../proyecto-final.md#revision-dfm) lo baja a ≈ $867 MXN.
+### Costos D/F/S
 
----
-
-## 3. Costos de desarrollo
-
-| Rubro | Detalle | Costo (MXN) |
-|---|---|---:|
-| Firmware embebido en C/C++ | Lectura CAN, GPIO, memoria, energía (300 h) | $150,000 |
-| IA local (TinyML) | Edge Impulse / TensorFlow Lite Micro, dataset de jammers (200 h) | $100,000 |
-| Cifrado local | Bitácora, firma de eventos, hash con mbedTLS (100 h) | $50,000 |
-| Integración y pruebas | Pruebas en vehículo y ajuste de umbrales (150 h) | $75,000 |
-| App móvil | Flutter o React Native, alertas y notificaciones | $180,000 |
-| Cuentas de tiendas | Google Play (pago único) + Apple (anual) | $2,300 |
-| Plataforma web B2B y dominio | Hosting, dominio, Supabase y Mapbox en plan gratuito | $3,600 |
-
-Edge Impulse (plan Developer) y TensorFlow Lite Micro no tienen costo de licencia para un MVP de 10 unidades.
-
----
-
-## 4. Resumen financiero del MVP
-
-| Rubro | Por unidad (MXN) | 10 unidades (MXN) |
-|---|---:|---:|
-| Hardware ensamblado (BOM ajustado) | $1,531 | $15,310 |
-| Carcasa y manufactura | $1,170 | $11,700 |
-| Desarrollo embebido e IA local | — | $375,000 |
-| App móvil y plataforma web | — | $185,900 |
-| **Total para arrancar el MVP** | | **$587,910** |
-
-!!! note "Lectura"
-    El costo del MVP lo dominan las horas de **desarrollo de software** (≈ 95 %), no el hardware.
-
----
-
-## 5. Modelo financiero
-
-### Precio de venta: dos métodos
-
-| Método | Cálculo | Resultado |
-|---|---|---|
-| **Cost-plus** | Costo unitario con DFM ($867) × 2 (margen de 52 %) = $1,734 | **$1,800 MXN** por unidad instalada |
-| **Value-based** | Una sola ruta con custodia cuesta $8,000–$15,000; Motive cobra ≈ $600 MXN/mes. Nervik al año ($1,800 + 12 × $300 = $5,400) cuesta menos que **una** ruta con custodia y la mitad de una telemática completa | **$300 MXN/mes** por unidad (rango defendible: $300–$450) |
-
-Ambos métodos coinciden con el precio objetivo de la [PDS](semana5.md#3-especificacion-de-diseno-de-producto-pds) (C-03).
-
-### Supuestos
-
-| Concepto | Valor |
+| Tipo | Qué incluye |
 |---|---|
-| Desarrollo del MVP | $587,910 repartidos en los meses 1–6 |
-| Inicio de ventas | Mes 7 (piloto de 10 unidades) |
-| Unidades nuevas por mes | 10, 20, 30, 40, 50, 60 (meses 7–12); 32/mes (año 2); 40/mes (año 3) |
-| Margen de hardware | $1,800 − $867 = $933 por unidad instalada |
-| Costo variable mensual por unidad | $60: SIM IoT ($50), nube ($5) e IA ($5.30) |
-| Costos fijos de operación | $45,000/mes desde el mes 7 (soporte, ventas, plataforma) |
-| Tasa de descuento | 20 % anual (≈ 1.53 % mensual) |
+| **D** · Diferenciadores | Modelo TinyML, sensado multiseñal y bitácora firmada: pocos y conectados con la propuesta |
+| **F** · Fundamentales | El módem, el costo más grande; la palanca de ahorro está ahí sin tocar el diferencial |
+| **S** · Soporte | PCB, nube, IA, cable y SIM |
 
-### Punto de equilibrio
+### Costo de la IA
 
-Contribución mensual por unidad activa: $300 − $60 = **$240**.
+Escribimos el **prompt real del producto** (rol del sistema, telemetría en JSON, eventos del modelo, historial del tramo y verificación de firma): 2,168 caracteres, ≈ 900 tokens de entrada y 600 de salida.
 
-**Punto de equilibrio = $45,000 ÷ $240 ≈ 188 unidades activas.** Se alcanza en el **mes 12** (210 unidades).
+| Dato | Valor |
+|---|---|
+| Modelo | Claude Haiku 5.5 (US$0.10 / US$0.50 por millón de tokens de entrada / salida) |
+| Llamadas | 1.34 por unidad al día |
+| Cálculo | 1.34 × (900 × 0.10 + 600 × 0.50) / 10⁶ × 30 = **US$0.0157 al mes** |
+| **Costo por unidad** | **$0.29 MXN al mes** (con 100 unidades: $29 al mes) |
 
-### Flujo de caja a 12 meses (MXN)
+La IA es el **0.1 % de la suscripción**: la decisión de hacer la detección en el borde (semana 5) también fue la correcta económicamente.
 
-| Mes | Nuevas | Activas | Ingresos | Egresos | Flujo | Acumulado |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1–6 | 0 | 0 | 0 | 97,985/mes | −97,985/mes | −587,910 |
-| 7 | 10 | 10 | 21,000 | 54,273 | −33,273 | −621,183 |
-| 8 | 20 | 30 | 45,000 | 64,149 | −19,149 | −640,332 |
-| 9 | 30 | 60 | 72,000 | 74,627 | −2,627 | −642,959 |
-| 10 | 40 | 100 | 102,000 | 85,709 | 16,291 | −626,668 |
-| 11 | 50 | 150 | 135,000 | 97,393 | 37,607 | −589,061 |
-| 12 | 60 | 210 | 171,000 | 109,681 | 61,319 | −527,742 |
+### Ciclos de aprendizaje (costo de desarrollo)
 
-### VPN y TIR
+Un ciclo cuesta **$25,958** directos ($29,851 con 15 % de indirectos). Con 30 % de contingencia:
 
-| Horizonte | VPN (20 % anual) | Acumulado |
-|---|---:|---:|
-| 12 meses | **−$509,903** | −$527,742 |
-| 24 meses | **+$249,133** | +$492,921 |
-| 36 meses | **+$1,725,602** | +$2,857,319 |
-
-- **Primer mes con flujo positivo:** mes 10.
-- **Recuperación de la inversión:** mes 20.
-- **TIR a 36 meses:** ≈ 8.2 % mensual (≈ 159 % anual), alta porque la inversión inicial es pequeña frente a la suscripción recurrente.
-
-!!! warning "Lectura"
-    A 12 meses el VPN es **negativo**: los primeros 6 meses son puro desarrollo. El negocio cierra en el **año 2**, siempre que se logre el ritmo de ventas y la hipótesis de pago se confirme en las entrevistas. Con la mitad de las ventas, la inversión se recuperaría hasta el mes 32 y el VPN a 24 meses sería de −$475,276.
+| Escenario | Ciclos | Costo total |
+|---|:-:|---:|
+| Mínimo | 3 | $116,420 |
+| **Promedio (presupuestado)** | **6** | **$232,840** |
+| Máximo | 8 | $310,454 |
 
 ---
 
-## 6. Costo mensual de la IA
+## Bloque 4 · Ejercicios 4 a 9
 
-La detección corre en el dispositivo con **TinyML, sin costo por uso**. El costo de IA en la nube viene de la app: resúmenes, expedientes y consultas del centro de control con la API de Claude.
-
-| Uso | Modelo | Llamadas por unidad al día | Tokens entrada / salida | Costo por unidad al mes |
-|---|---|---:|---:|---:|
-| Resumen diario de la unidad | Claude Haiku 5.5 ($0.10 / $0.50 por millón) | 1 | 3,000 / 500 | $0.28 MXN |
-| Expediente de evento (N2/N3) | Claude Sonnet 5.5 ($2 / $10 por millón) | 0.2 | 8,000 / 1,500 | $3.20 MXN |
-| Consultas del centro de control | Claude Sonnet 5.5 | 0.25 | 4,000 / 600 | $1.81 MXN |
-| **Total** | | | | **≈ $5.30 MXN** |
-
-Tipo de cambio: $17.20 MXN/USD. Para una flota de 40 unidades, la IA cuesta ≈ **$212 MXN al mes**, menos del 2 % de lo que paga la flota de suscripción ($12,000).
+| Ej. | Planteamiento | Resultado | Decisión |
+|:-:|---|---|---|
+| 4 | $250,000; $60,000 × 6 años; 11 % | Factor 4.2305 → VPN **+$3,832** | Aceptar (por poco) |
+| 5 | $50,000; flujos de 7.5k, 12k, 20k y 25k; 4 % | VPN **+$7,456** | Viable |
+| 6 | $1,000,000; flujos de 300k, 350k, 375k y 300k + 150k de salvamento; 10 % | VPN **+$151,083** | Viable |
+| 7 | Proyectos X y Y, $50,000, 8 % | X **+$14,427** · Y **+$12,128** | Se prefiere X |
+| 8 | Sensibilidad de X a la tasa | El VPN cruza cero entre 20 % y 25 % | **TIR ≈ 23.4 %** |
+| 9 | Global Solutions, r₁ = 14 %, r₂ = 22 % | VPN₁ +$40,686 · VPN₂ −$36,714 | **TIR ≈ 18.2 %** → viable (> 14 %) |
 
 ---
+
+## Bloque 5 · Modelo económico (Claude)
+
+Le dimos a Claude el producto, la propuesta de valor, el modelo de ingresos, el BOM cotizado, el costo de la IA, la nube y el volumen objetivo, y pedimos 5 pasos.
+
+| Concepto | Resultado |
+|---|---|
+| Costo unitario | $2,662 (10 u) · $2,095 (100 u) |
+| Cost-plus (40 %) | $2,934 de hardware · piso de suscripción de **$83 al mes** |
+| Value-based | Techo de **$454 al mes** si la aseguradora evita 1 custodia al año por unidad; **$37 al mes** sin ese supuesto |
+| **Precio recomendado** | **$1,800 + $300 al mes** |
+| Punto de equilibrio | **154 unidades-año**; 123 suscripciones activas para cubrir la operación |
+| Flujo a 12 meses | Ningún mes positivo; acumulado mínimo de **−$475,271** |
+| **VPN a 12 meses (15 %)** | **−$458,058 → inviable a 12 meses** |
+| VPN a 36 meses | **+$962,058**; flujo positivo desde el **mes 14**; recuperación en el **mes 25** |
+
+![Flujo de caja mensual y acumulado de Nervik a 36 meses](https://andrik-09.github.io/ProyectoIngIV/recursos/imgs/semana7/flujo-caja.png)
+
+!!! warning "Alertas"
+    - El BOM incumple C-01.
+    - El precio de $300 depende de que la **aseguradora reconozca la evidencia** (hipótesis H3).
+    - Hacen falta unos **$480,000 de financiamiento** antes del mes 14.
+
+**Palancas:**
+
+1. Cobrar a la aseguradora o al broker por unidad equipada.
+2. Usar el GNSS integrado del BG95 (−$102 por unidad).
+3. Conseguir dos flotas ancla con suscripción prepagada.
 
 ## Conclusión
 
-Nervik puede capturar valor con el modelo que domina el mercado (**hardware + suscripción**), pero con un precio menor al de la telemática completa y muy por debajo de la custodia. El hardware no es el problema: el costo lo dominan las horas de desarrollo. El VPN es negativo a 12 meses y positivo a 24, así que la viabilidad depende de vender rápido después del piloto y de convertir a la **aseguradora** en un co-pagador.
+Nervik no cierra en un año porque es un **negocio de suscripción que se paga en tres**. Su precio depende menos del costo que de una hipótesis de mercado: que la aseguradora acepte la evidencia y evite custodias. La IA, que parecía el riesgo de costo, resultó irrelevante gracias a la arquitectura en el borde; **el costo real está en el módem celular**. La tarea más importante ahora es entrevistar a un broker o suscriptor de seguros.

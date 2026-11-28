@@ -10,6 +10,27 @@ Convertir la idea de Nervik en requisitos técnicos medibles y verificables, y d
 | **Equipo** | Equipo 2: Andrik, Juan Pablo y Mauro |
 | **Versión** | 1.0, 2 de octubre de 2026 |
 
+## Restricciones del taller
+
+Antes de la PDS fijamos las restricciones de diseño que usaríamos en la semana 6:
+
+| Restricción | Valor |
+|---|---|
+| Ambiente | IP54 o superior; −10 °C a 60 °C; vibración de vehículo de carga |
+| Costo de prototipo | Máximo **$2,500 MXN por unidad** (carcasa, PCB, MCU, sensores, GNSS, comunicación y montaje) |
+| Instalación | Plug-and-play en cabina, montaje removible, sin perforar |
+| Dimensiones | Máximo 150 × 100 × 50 mm |
+
+**Hueco detectado:** teníamos la arquitectura en prosa, pero no una PDS con métricas de voltaje, consumo, tiempo de detección, autonomía, temperatura, IP, dimensiones, costo y vida útil.
+
+## Decisión de arquitectura de IA: en el borde (edge)
+
+El modelo de detección corre **dentro del dispositivo**, no en la nube:
+
+1. **El problema ocurre sin conexión:** una IA en la nube desaparece justo cuando el jammer corta la red.
+2. **Latencia:** hay que clasificar en segundos (requisito F-01: ≤ 5 s).
+3. **Costo:** TinyML no cobra por inferencia; la nube solo redacta expedientes cuando hay conexión. En la [semana 7](semana7.md#costo-de-la-ia) confirmamos un costo de **$0.29 MXN por unidad al mes**.
+
 ## 1. Definición del producto
 
 Nervik es un dispositivo embebido que se instala en la cabina del tractocamión, se conecta al bus de diagnóstico y procesa telemetría **de forma local**. Detecta la pérdida deliberada de señal provocada por jammers, guarda un **registro inalterable** de lo ocurrido mientras no hay conectividad y alerta al centro de control cuando la comunicación regresa. La detección usa TinyML en el propio dispositivo, sin depender de la nube.
@@ -39,6 +60,8 @@ Son decisiones de diseño, no omisiones:
 | Condiciones | Vibración, calor por asoleamiento, variación de tensión al arrancar y cobertura celular intermitente |
 
 ## 3. Especificación de Diseño de Producto (PDS)
+
+La PDS v1.0 tiene **14 páginas y 56 requisitos en 10 categorías**. Cada requisito lleva métrica, valor objetivo, prioridad y método de verificación.
 
 Prioridad: **O** = obligatorio (si no se cumple, el producto no sirve) · **D** = deseable (negociable frente a costo o plazo).
 
@@ -204,7 +227,30 @@ La respuesta es gradual y **en ningún nivel actúa sobre el vehículo**. Solo l
 | El consumo en reposo descarga la batería del camión | Medir desde el primer prototipo; modo de hibernación | Media |
 | El BOM supera el objetivo | Cotizar con dos distribuidores y definir sustitutos | Media |
 
+## 8. Componentes y BOM preliminar
+
+Pedimos a Perplexity un BOM para un MVP de 10 unidades. Salió con ESP32-S3, CAN MCP2515 + TJA1050, módulo RF, LoRa, SIM800L, flash, RTC y PCB de JLCPCB.
+
+| Concepto | Resultado |
+|---|---:|
+| BOM electrónico con GSM | $1,810 por unidad |
+| BOM ajustado sin GSM | $1,531 por unidad |
+| Carcasa y manufactura (10 u) | $1,170 por unidad |
+| Desarrollo embebido e IA (estimado por horas) | $375,000 |
+| App y plataforma web (6 meses) | $185,900 |
+
+!!! warning "Hallazgo"
+    El BOM preliminar **no coincide con la PDS**: usa ESP32-S3 y LoRa, mientras la PDS pide un ARM Cortex-M y LTE-M. En la [semana 7](semana7.md#bom-cotizado) recotizamos con la arquitectura de la PDS.
+
+## Revisión de la PDS
+
+- El **modo solo escucha (I-02)** es obligatorio: es la justificación formal para haber eliminado el actuador de motor.
+- **F-02 (falsos positivos)** es el único requisito obligatorio que no se puede verificar en banco: necesita kilómetros reales de ruta.
+- Los valores son **objetivos, no mediciones**. Los más apretados son C-01 (costo) y E-03 (consumo en reposo).
+
 ## Conclusión
+
+La PDS convirtió la idea en un contrato de diseño. Tres decisiones definen el producto: **IA en el borde**, **modo solo escucha** y **J1939 en lugar de OBD-II**.
 
 !!! tip "El requisito que condiciona a todos"
     **F-02, la tasa de falsos positivos.** Es el único que no se puede comprobar en banco y requiere kilómetros reales de ruta, así que conviene recolectar datos en paralelo con el diseño del circuito, no después.
