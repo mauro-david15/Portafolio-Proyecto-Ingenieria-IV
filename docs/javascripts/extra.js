@@ -1,5 +1,4 @@
-// Efectos de la portada: aparición al hacer scroll, contadores, bitácora animada
-// y brillo que sigue al mouse. Se vuelven a iniciar en cada cambio de página
+// Efectos de la portada: aparición al hacer scroll, contadores y brillo que sigue al mouse. Se vuelven a iniciar en cada cambio de página
 // porque navigation.instant no recarga el documento.
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -61,51 +60,6 @@ function initCounters() {
   counters.forEach((el) => observer.observe(el));
 }
 
-let logTimer;
-
-function initLog() {
-  clearTimeout(logTimer);
-  const log = document.querySelector(".nv-log__lines");
-  if (!log) return;
-  const lines = JSON.parse(log.dataset.lines);
-  if (reduceMotion) {
-    log.innerHTML = lines.map((l) => `<div>${l}</div>`).join("");
-    return;
-  }
-  let lineIndex = 0;
-  let charIndex = 0;
-  log.innerHTML = "";
-  let current = document.createElement("div");
-  log.appendChild(current);
-
-  const tick = () => {
-    if (!document.body.contains(log)) return;
-    const text = lines[lineIndex];
-    if (charIndex <= text.length) {
-      current.textContent = text.slice(0, charIndex);
-      charIndex += 1;
-      logTimer = setTimeout(tick, 28);
-      return;
-    }
-    lineIndex += 1;
-    charIndex = 0;
-    if (lineIndex === lines.length) {
-      logTimer = setTimeout(() => {
-        log.innerHTML = "";
-        lineIndex = 0;
-        current = document.createElement("div");
-        log.appendChild(current);
-        tick();
-      }, 3200);
-      return;
-    }
-    current = document.createElement("div");
-    log.appendChild(current);
-    logTimer = setTimeout(tick, 650);
-  };
-  tick();
-}
-
 function initGlow() {
   document.querySelectorAll(".nv-glow").forEach((card) => {
     card.addEventListener("pointermove", (event) => {
@@ -119,6 +73,5 @@ function initGlow() {
 document$.subscribe(() => {
   initReveal();
   initCounters();
-  initLog();
   initGlow();
 });
