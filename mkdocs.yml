@@ -9,30 +9,52 @@ theme:
     - navigation.sections # Agrupa las semanas en la barra lateral
     - navigation.top # Agrega un botón para volver rápidamente arriba
     - navigation.footer # Botones de "anterior / siguiente" al final de cada página
-    - header.autohide # Oculta la barra al bajar para no estorbar la lectura
+    - navigation.instant # Cambia de página sin recargar todo
+    - navigation.tracking # Actualiza la URL con la sección que estás leyendo
+    - toc.follow # El índice de la derecha sigue la lectura
+    - search.suggest
+    - search.highlight
     - content.tabs.link
   palette:
     # Configuración del modo claro
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: blue
+      primary: custom # Colores definidos en stylesheets/extra.css
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Cambiar a modo oscuro
     # Configuración del modo oscuro
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: blue
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Cambiar a modo claro
   font:
-    text: Roboto
-    code: Roboto Mono
+    text: Inter
+    code: JetBrains Mono
   icon:
-    logo: material/robot-industrial # Un detalle temático para la barra superior
+    logo: material/shield-car # Un detalle temático para la barra superior
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/extra.js
+
+copyright: Mauro David Sánchez Arenas · Ingeniería Mecatrónica · IBERO Puebla
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/mauro-david15/Portafolio-Proyecto-Ingenieria-IV
+      name: Repositorio en GitHub
+    - icon: material/email
+      link: mailto:202209@iberopuebla.mx
+      name: Correo institucional
 
 markdown_extensions:
   - admonition
